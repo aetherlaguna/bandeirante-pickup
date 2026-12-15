@@ -40,6 +40,7 @@ def make_export_parts(collection):
 
     # Dirt Town reuses one left wheel from its own origin at every axle position.
     wheel_basis = wheel.matrix_world.to_3x3().to_4x4()
+    wheel.data = wheel.data.copy()
     wheel.data.transform(flip @ wheel_basis)
     wheel.matrix_world = Matrix.Identity(4)
     wheel.name = "wheel"
@@ -58,22 +59,25 @@ def export_variants(output):
     build_scene(bpy)
     bpy.context.view_layer.update()
     for original, slot in (
-        ("Carroceria", "paint"),
         ("Pneus e chassi", "dark"),
         ("Vidros", "glass"),
+        ("Metal", "steel"),
+        ("Faróis", "lamp"),
+        ("Luzes âmbar", "baked"),
+        ("Acabamento claro", "trim"),
+        ("Borracha", "rubber"),
     ):
         bpy.data.materials[original].name = slot
-    rubber = bpy.data.materials["dark"].copy()
-    rubber.name = "rubber"
 
     with TemporaryDirectory(prefix=".bandeirante-", dir=output.parent) as workspace:
         staging = Path(workspace) / "glb"
         staging.mkdir()
         for variant in VARIANTS:
             collection = bpy.data.collections[variant.name]
+            paint = bpy.data.materials[f"Carroceria_{variant.name}"]
+            original_paint_name = paint.name
+            paint.name = "paint"
             parts = make_export_parts(collection)
-            wheel = collection.objects["wheel"]
-            wheel.data.materials[0] = rubber
             bpy.ops.object.select_all(action="DESELECT")
             for obj in parts:
                 obj.select_set(True)
@@ -83,6 +87,7 @@ def export_variants(output):
             )
             if result != {"FINISHED"} or not path.is_file():
                 raise RuntimeError(f"Falha ao exportar {variant.name}")
+            paint.name = original_paint_name
             # Free the exported names for the next file.
             for obj in parts:
                 bpy.data.objects.remove(obj, do_unlink=True)
