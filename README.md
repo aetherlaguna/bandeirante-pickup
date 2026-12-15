@@ -61,3 +61,26 @@ A afinação de estabilidade baixou o centro de massa em 20 cm, modificou as cai
 | Gerar a revisão a partir do v2 e rodar o validador | Manifesto v3 aceito, quatro rodas e 192 triângulos no material de espelho | Confirmado com o validador e a leitura da malha DIGM |
 | Entrar na cabine, olhar para os retrovisores e para trás das portas | Ponto de vista mais alto, reflexo nos retrovisores e frestas vedadas | Teste no jogo pendente |
 | Repetir a mesma curva e a mesma travessia de terreno inclinado com a versão 3 | Menos inclinação e menor tendência de capotamento nas mesmas condições | Teste no jogo pendente |
+
+## Revisão v4 do Bandeirante 1962
+
+A suspensão passou a 1,35 Hz, com amortecimento de 0,78 e curso configurado de 21,5 cm entre os limites. O Bandeirante de caçamba e o Posto de Apoio usam a mesma suspensão. O posto leva um módulo fixo modelado para a caçamba, com portas e janelas representadas na malha. Ele pode rebocar a estação avançada original pelo engate traseiro. O módulo não executa spawn de veículos.
+
+- **M** aciona a buzina e **T** acopla ou desacopla o reboque. **O/I** controlam a hidráulica de reboques compatíveis. Os olhais para corrente ficam na dianteira e na traseira.
+- A estação oferece o Bandeirante verde e as versões azul, vermelha e areia. A carroceria e o teto são áreas de pintura separadas, e o módulo tem uma área própria. A repintura pelo menu nativo do jogo não foi confirmada. Para escolher outra cor de fábrica no gerador, use `--body-color RRGGBB` e `--roof-color RRGGBB`.
+- O motor usa quatro amostras e a partida decodificadas do ZIP original de CCM/TonySolis. A buzina é sintetizada pelo script. As amostras e as malhas convertidas ficam no pacote local.
+
+Com Python 3.11+, FFmpeg e o ZIP original, gere a v4 a partir de uma cópia do pacote local v3. Use uma pasta nova como destino.
+
+```powershell
+python -B revise_fs25_v4.py pacote-local-v3 bandeirante_1962_fs25_local --fs25-zip FS25_ToyotaBandeirantes1962_ByTonySolis.zip --ffmpeg ffmpeg.exe
+python dt_check.py bandeirante_1962_fs25_local
+```
+
+| Verificação | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| Validar o pacote, os WAVs e as duas malhas | Cinco itens válidos, seis WAVs PCM mono e áreas de pintura vinculadas | Confirmado fora do jogo |
+| Abrir a estação e selecionar o Posto de Apoio ou uma das três pinturas | O catálogo distingue as variantes e o contêiner aparece na caçamba do Posto de Apoio | Geometria e miniaturas conferidas. Catálogo em jogo pendente |
+| Ligar o motor, acelerar e pressionar `M` | Partida, variação de som com o giro e buzina | Teste em jogo pendente |
+| Prender uma corrente nos dois olhais e usar `T` com um reboque alinhado | A corrente prende e o reboque engata e desengata | Teste em jogo pendente |
+| Repetir o mesmo trecho irregular com a v3 e a v4 | A v4 absorve mais a irregularidade na mesma velocidade | Teste em jogo pendente |
