@@ -50,10 +50,12 @@ class ExportTest(unittest.TestCase):
                     }
 
                 shell = positions_by_material(nodes["shell"])
-                self.assertEqual(shell.keys(), {"paint", "dark", "glass"})
-                self.assertGreater(shell["glass"]["min"][2], 0)
+                self.assertEqual(shell.keys(), {"paint", "dark", "glass", "steel", "lamp", "baked", "trim"})
+                self.assertGreater(shell["lamp"]["min"][2], 0)
+                self.assertLess(shell["lamp"]["min"][0], 0)
+                self.assertGreater(shell["lamp"]["max"][0], 0)
                 wheel = positions_by_material(nodes["wheel"])
-                self.assertEqual(wheel.keys(), {"rubber"})
+                self.assertEqual(wheel.keys(), {"rubber", "steel", "dark"})
                 for axis in (1, 2):
                     self.assertAlmostEqual(wheel["rubber"]["min"][axis], -WHEEL_RADIUS, places=6)
                     self.assertAlmostEqual(wheel["rubber"]["max"][axis], WHEEL_RADIUS, places=6)
