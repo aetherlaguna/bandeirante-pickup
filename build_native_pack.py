@@ -6,7 +6,7 @@ import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from blockout import TRACK_WIDTH, VARIANTS, WHEEL_RADIUS, validate_variants
+from blockout import FRONT_END, PAINT_COLORS, TRACK_WIDTH, VARIANTS, WHEEL_RADIUS, validate_variants
 
 
 PACK_ID = "toyota_bandeirante"
@@ -21,7 +21,9 @@ WHEEL_Y = WHEEL_RADIUS - BODY_ORIGIN_Y
 AXLE_Y = WHEEL_Y + 0.08
 WHEELS = ("wheel_fr", "wheel_fl", "wheel_rr", "wheel_rl")
 SLOTS = {"paint": (0, (255, 255, 255)), "dark": (4, (59, 59, 59)),
-         "glass": (10, (37, 50, 61)), "rubber": (2, (51, 51, 51))}
+         "glass": (10, (37, 50, 61)), "rubber": (2, (51, 51, 51)),
+         "steel": (3, (170, 175, 175)), "lamp": (6, (235, 232, 207)),
+         "baked": (10, (211, 114, 35)), "trim": (1, (220, 211, 188))}
 MANIFEST = """format = 2
 id = "toyota_bandeirante"
 name = "Toyota Bandeirante Pack"
@@ -125,20 +127,22 @@ def vehicle_toml(variant, cab_z):
     name = variant.name
     axle_z = variant.wheelbase / 2
     rear_z = 0.25 - variant.rear_length - (1.25 - axle_z)
-    front_z = 1.86 - (1.25 - axle_z)
+    front_z = FRONT_END - (1.25 - axle_z)
     half_length = (front_z - rear_z) / 2
     center_z = (front_z + rear_z) / 2
+    color = list(PAINT_COLORS[name])
     return f'''name = "{NAMES[name]}"
 
 [model]
 file = "{name}.mesh"
 rig = "road_wheels.toml"
 offset = [0.0, 0.0, 0.0]
-color = [0.16, 0.23, 0.10]
+color = {color}
+trim = [0.58, 0.58, 0.47]
 see = false
 
 [model.paint]
-body = [0.16, 0.23, 0.10]
+body = {color}
 
 [[body]]
 name = "chassis"
