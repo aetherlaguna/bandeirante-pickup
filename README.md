@@ -84,3 +84,22 @@ python dt_check.py bandeirante_1962_fs25_local
 | Ligar o motor, acelerar e pressionar `M` | Partida, variação de som com o giro e buzina | Teste em jogo pendente |
 | Prender uma corrente nos dois olhais e usar `T` com um reboque alinhado | A corrente prende e o reboque engata e desengata | Teste em jogo pendente |
 | Repetir o mesmo trecho irregular com a v3 e a v4 | A v4 absorve mais a irregularidade na mesma velocidade | Teste em jogo pendente |
+
+## Revisão v5 do Bandeirante 1962
+
+O item principal, agora chamado **Bandeirante 1962 - Contêiner**, usa o módulo do posto de apoio dentro da caçamba de madeira. As três opções de cor também levam o módulo. A versão **Caçamba aberta** continua disponível como um item separado.
+
+Os retrovisores usam as mesmas faces reflexivas com fundo e braço escuros. O acabamento interno cobre as frestas das colunas traseiras das portas. Na traseira, o engate de garfo com pino toma o lugar do engate de bola. A corrente e o reboque usam o mesmo ponto no pino, e o comando de engate continua em **T**.
+
+Com Python 3.11+, gere a revisão a partir de uma cópia do pacote local **v4**. Use uma pasta de saída nova.
+
+```powershell
+python -B revise_fs25_v5.py pacote-local-v4 bandeirante_1962_fs25_local
+python dt_check.py bandeirante_1962_fs25_local
+```
+
+| Verificação | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| Validar o manifesto, as seis entradas e as duas malhas | O identificador principal aponta para a malha com contêiner e a caçamba aberta tem seu próprio item | Confirmado com o validador e a leitura do pacote |
+| Conferir o engate, o retrovisor e as colunas na malha | Garfo com pino, superfície reflexiva preservada e vedação contínua | Confirmado nas prévias do Blender. O reflexo usa o renderizador do jogo |
+| Usar a corrente traseira e testar `T` com um reboque compatível | Ambos alcançam o mesmo pino, com acoplamento e desacoplamento pelo comando | Coordenadas conferidas. Teste em jogo pendente |
