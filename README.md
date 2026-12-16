@@ -103,3 +103,34 @@ python dt_check.py bandeirante_1962_fs25_local
 | Validar o manifesto, as seis entradas e as duas malhas | O identificador principal aponta para a malha com contêiner e a caçamba aberta tem seu próprio item | Confirmado com o validador e a leitura do pacote |
 | Conferir o engate, o retrovisor e as colunas na malha | Garfo com pino, superfície reflexiva preservada e vedação contínua | Confirmado nas prévias do Blender. O reflexo usa o renderizador do jogo |
 | Usar a corrente traseira e testar `T` com um reboque compatível | Ambos alcançam o mesmo pino, com acoplamento e desacoplamento pelo comando | Coordenadas conferidas. Teste em jogo pendente |
+
+## Revisão v6: Bandeirante único com posto de apoio
+
+A revisão v6 deixa apenas um item no catálogo: o Bandeirante com o contêiner na caçamba. A oficina móvel separada, a caçamba aberta e as variantes de fábrica são removidas desse manifesto. O contêiner faz parte da malha do veículo.
+
+Ao parar e sair do veículo, caminhe até a traseira. O atalho **F7** abre e percorre a seleção de pickup, trator de esteiras, escavadeira, carregadeira e caminhão articulado. O **F9** envia a chamada ao sistema de spawn do jogo junto ao jogador. Os atalhos podem ser remapeados na configuração `bandeirante_posto_teclas` do Mod Loader. O pedido não reproduz o menu nativo da estação avançada nem suas funções de reparo, combustível e transação: a API pública do Mod Loader permite solicitar um spawn, mas não abrir o menu da estação a partir do veículo. O engate traseiro continua disponível para rebocar a estação original quando se precisa desse menu e dessas funções.
+
+O atalho traseiro depende do **Extended Luau** do Mod Loader, que precisa estar ligado na configuração global e exige reiniciar o jogo. A extensão habilita a API aos scripts Luau carregados pelo Mod Loader. Sem ela, o veículo nativo continua funcionando e os atalhos ficam inativos. O spawner F10 independente pode continuar desligado.
+
+Para escolher cores livres da carroceria, do teto e do contêiner, execute `python pintar_bandeirante.py` com Python 3.11+ e escolha cada cor na janela. Ou use `--package` para indicar a pasta do mod, e `--body`, `--roof` e `--module` com valores RGB hexadecimais, por exemplo:
+
+```powershell
+python pintar_bandeirante.py --package "$env:APPDATA\Dirt Town\<perfil>\mods\bandeirante_1962_fs25_local" --body 185A8C --roof E2B523 --module 243447
+```
+
+Depois de salvar a pintura, recarregue os mods ou reapareça com o veículo para ver as cores. O seletor grava a configuração local do mod, não aplica a tinta pelo menu do jogo.
+
+Com o pacote local v5 e o arquivo `bandeirante_1962_fs25_local.zip` original em `Downloads\Bandeirante-1962-Dirt-Town`, construa o pacote de catálogo único em uma pasta nova:
+
+```powershell
+Expand-Archive "$env:USERPROFILE\Downloads\Bandeirante-1962-Dirt-Town\bandeirante_1962_fs25_local-v5.zip" pacote-v5
+python -B posto_apoio_v6.py pacote-v5\bandeirante_1962_fs25_local bandeirante_1962_fs25_local-v6
+python dt_check.py bandeirante_1962_fs25_local-v6
+```
+
+| Verificação | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| Converter uma cópia do pacote v5 para v6 e validar | Um item com contêiner, manifesto e arquivos de malha válidos | Confirmado com `dt_check.py` |
+| Compilar o script traseiro e validar as teclas do Mod Loader | Sintaxe Luau válida e seleção configurável | Compilação Luau confirmada; integração em jogo pendente |
+| Gravar três cores distintas numa cópia de teste | Carroceria, teto e contêiner guardam os valores escolhidos | Confirmado lendo de volta o TOML após a gravação |
+| Recarregar, caminhar até a traseira e usar F7/F9 | Menu contextual aparece e solicita o veículo selecionado | Teste em jogo pendente; requer Extended Luau habilitado |
