@@ -1,0 +1,11 @@
+name = "Bandeirante - atalhos do posto de apoio"
+
+[[setting]]
+name = "selection"
+default = "F7"
+help = "Abre a seleção ou avança para o próximo veículo atrás do Bandeirante."
+
+[[setting]]
+name = "deliver"
+default = "F9"
+help = "Chama o veículo selecionado quando o jogador está a pé junto à traseira."
